@@ -198,7 +198,12 @@ function populateBusinessList () {
 	
 	console.log("business list 2:", businessList);
 	//get the main business list
-	businessList = globalData.Businesses[cityType];
+	businessList = BusinessesObject[cityType];
+	
+	BusinessesObject[cityType].forEach((mainCityBusiness) => {
+		businessList.push(mainCityBusiness);
+	}); 
+	
 	
 	//NOTE THIS IS WHERE THE DUPLICATION IS HAPPENING, SOMETHING ABOUT SETTING BUSINESS LIST ON THE LINE ABOVE IS AN ISSUE
 	console.log("cityType 3:", cityType);
@@ -232,7 +237,7 @@ function populateBusinessList () {
 		console.log("temp city value:", tempCityValue);
 		
 		//loop over every business in the json data for the specific city size and add each one to the full business list
-		globalData.Businesses[tempCityValue].forEach((business) => {
+		BusinessesObject[tempCityValue].forEach((business) => {
 			businessList.push(business);
 		});
 		
