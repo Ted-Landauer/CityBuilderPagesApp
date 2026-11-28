@@ -171,6 +171,7 @@ function populateBusinessList () {
 	
 	let businessList = [];
 	
+	console.log("cityType 1:", cityType);
 	console.log("global data businesses 1:", globalData.Businesses[cityType]);
 	console.log("global data businesses 1.1:", globalData.Businesses["hamlet"]);
 	
@@ -182,6 +183,7 @@ function populateBusinessList () {
 		console.log("cleared businessList:", businessList);
 	}
 	
+	console.log("cityType 2:", cityType);
 	console.log("global data businesses 2:", globalData.Businesses[cityType]);
 	console.log("global data businesses 2.1:", globalData.Businesses["hamlet"]);
 	
@@ -190,6 +192,7 @@ function populateBusinessList () {
 	businessList = globalData.Businesses[cityType];
 	
 	//NOTE THIS IS WHERE THE DUPLICATION IS HAPPENING, SOMETHING ABOUT SETTING BUSINESS LIST ON THE LINE ABOVE IS AN ISSUE
+	console.log("cityType 3:", cityType);
 	console.log("global data businesses 3:", globalData.Businesses[cityType]);
 	console.log("global data businesses 3.1:", globalData.Businesses["hamlet"]);
 	
