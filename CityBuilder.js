@@ -30,12 +30,11 @@ Promise.all([
 
 
 
-//console.log("These are the available businesses", globalData{"Businesses"});
-
-
 /*
 function runPrints () {
 	console.log("JSON Access Tests all data", globalData);
+	
+	console.log("These are the available businesses", globalData{"Businesses"});
 	
 	console.log("JSON Access Tests array value", globalData["Businesses"]);
 	console.log("JSON Access Tests dot access", globalData.Businesses.thorp);
@@ -200,19 +199,12 @@ function populateBusinessList () {
 		
 	}
 	
-	//test print statements
-	console.log("business list 7:", businessList);
-	
 	return businessList;
 	
 }
 
 //gets the array index of the city we're working with for use later
 function getCityIndex (selectedCity) {
-	
-	//test print statements
-	console.log("city index before:", cityIndex);
-	console.log("selected city:", selectedCity);
 	
 	//loop over the list of possible city types to find the one we need
 	for (let j = 0; j < 8; j++) {
@@ -224,19 +216,6 @@ function getCityIndex (selectedCity) {
 			break;
 		}
 		
-		/*
-		//if we're looking at a thorp, then the index should always be zero, no need to loop past that
-		if (selectedCity === "thorp") {
-			console.log("thorp break");
-			break;
-		//if we're not looking at a thorp, then we want one of the other seven types
-		} else if (globalData.DieRolls[j].city === selectedCity) {			
-			cityIndex = j;
-			console.log("everything else break");
-			
-			break;
-		}
-		*/
 	}
 	
 	//test print statements
@@ -253,11 +232,9 @@ function setCitySize (cityValue) {
 	
 }
 
-//NOTE: POSSIBLE REFACTOR HERE TO MAKE THREE INDIVIDUAL METHODS FOR EACH VALUE RATHER THAN ONE LARGE ONE
 //gathers info on the number of times to roll on a city
 function setNumberOfBusinesses (cityIndex) {
 	console.log("City(1):", cityIndex);
-	//console.log("City(1):", cityType);
 	
 	//get the amount of entries to randomly select
 	cityRoll = globalData.DieRolls[cityIndex].amount;
