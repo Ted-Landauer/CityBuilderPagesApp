@@ -171,6 +171,8 @@ function populateBusinessList () {
 	
 	let businessList = [];
 	
+	console.log("global data businesses 1:", globalData.Businesses[cityType]);
+	
 	console.log("business list 1:", businessList);
 	
 	if (businessList.length > 0) {
@@ -179,9 +181,14 @@ function populateBusinessList () {
 		console.log("cleared businessList:", businessList);
 	}
 	
+	console.log("global data businesses 2:", globalData.Businesses[cityType]);
+	
 	console.log("business list 2:", businessList);
 	//get the main business list
 	businessList = globalData.Businesses[cityType];
+	
+	//NOTE THIS IS WHERE THE DUPLICATION IS HAPPENING, SOMETHING ABOUT SETTING BUSINESS LIST ON THE LINE ABOVE IS AN ISSUE
+	console.log("global data businesses 3:", globalData.Businesses[cityType]);
 	
 	console.log("business list 3:", businessList);
 	
