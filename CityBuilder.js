@@ -177,71 +177,26 @@ function populateBusinessList () {
 	let businessList = [];
 	let BusinessesObject = {...globalData.Businesses};
 	
-	
-	console.log("businesses object from spread operator;", BusinessesObject);
-	
-	console.log("cityType 1:", cityType);
-	console.log("global data businesses 1:", globalData.Businesses[cityType]);
-	console.log("global data businesses 1.1:", globalData.Businesses["hamlet"]);
-	
-	console.log("business list 1:", businessList);
-	
-	if (businessList.length > 0) {
-		console.log("clearing businessList:", businessList);
-		businessList = [];
-		console.log("cleared businessList:", businessList);
-	}
-	
-	console.log("cityType 2:", cityType);
-	console.log("global data businesses 2:", globalData.Businesses[cityType]);
-	console.log("global data businesses 2.1:", globalData.Businesses["hamlet"]);
-	
-	console.log("business list 2:", businessList);
-	//get the main business list
-	//businessList = BusinessesObject[cityType];
-	
+	//get the main business list	
 	BusinessesObject[cityType].forEach((mainCityBusiness) => {
 		businessList.push(mainCityBusiness);
-	}); 
-	
-	
-	//NOTE THIS IS WHERE THE DUPLICATION IS HAPPENING, SOMETHING ABOUT SETTING BUSINESS LIST ON THE LINE ABOVE IS AN ISSUE
-	console.log("cityType 3:", cityType);
-	console.log("global data businesses 3:", globalData.Businesses[cityType]);
-	console.log("global data businesses 3.1:", globalData.Businesses["hamlet"]);
-	
-	console.log("business list 3:", businessList);
-	
-	//test print statements
-	console.log("business list initial:", businessList);
+	});
 	
 	//get the index value of the city type we're working with
 	let activeIndex = getCityIndex(cityType);
 	
-	//test print statements
-	console.log("active index:", activeIndex);
-	
 	setNumberOfBusinesses(cityIndex);
-
-	console.log("business list 4:", businessList);
 	
 	//loop over all the cities smaller than the one we're working with
 	for (let k = 0; k < activeIndex; k++) {
 		
-		console.log(`business list 5 loop index ${k}:`, businessList);
-		
 		//store a city's name for an iteration
 		tempCityValue = globalData.DieRolls[k].city;
-		
-		//test print statements
-		console.log("temp city value:", tempCityValue);
 		
 		//loop over every business in the json data for the specific city size and add each one to the full business list
 		BusinessesObject[tempCityValue].forEach((business) => {
 			businessList.push(business);
 		});
-		
-		console.log(`business list 6 loop index ${k}:`, businessList);
 		
 	}
 	
@@ -292,7 +247,7 @@ function setCitySize (cityValue) {
 //gathers info on the number of times to roll on a city
 function setNumberOfBusinesses (cityIndex) {
 	console.log("City(1):", cityIndex);
-	console.log("City(1):", cityType);
+	//console.log("City(1):", cityType);
 	
 	//get the amount of entries to randomly select
 	cityRoll = globalData.DieRolls[cityIndex].amount;
