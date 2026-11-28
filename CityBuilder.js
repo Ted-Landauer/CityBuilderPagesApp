@@ -69,7 +69,7 @@ function selectBusinesses () {
 		availableBusinesses = [];
 	}
 	
-	availableBusinesses = populateBusinessList();
+	//availableBusinesses = populateBusinessList();
 	
 	for (let i = 0; i < (cityRoll + cityExtra); i++) {
 		randomBusinessIndex = Math.floor(Math.random() * cityMax);
