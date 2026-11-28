@@ -171,6 +171,12 @@ function populateBusinessList () {
 	
 	let businessList = [];
 	
+	if (businessList.length > 0) {
+		console.log("clearing businessList:", businessList);
+		businessList = [];
+		console.log("cleared businessListL", businessList);
+	}
+	
 	//get the main business list
 	businessList = globalData.Businesses[cityType];
 	
