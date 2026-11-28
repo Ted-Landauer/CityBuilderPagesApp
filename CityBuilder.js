@@ -57,6 +57,8 @@ function selectBusinesses () {
 	let randomBusinessIndex = 0;
 	let randomBusiness = "";
 	
+	let finalOutput = "";
+	
 	let availableBusinesses = [];
 	
 	if (businessesFinal.length > 0) {
@@ -79,7 +81,7 @@ function selectBusinesses () {
 	console.log("final list of businesses:", businessesFinal);
 	
 	
-	
+	finalOutput = buildOutput(businessesFinal);
 	
 	
 	
@@ -94,7 +96,10 @@ function selectBusinesses () {
 		
 	});
 	*/
-	document.getElementById("businessOutput").innerHTML = businessesFinal;
+	
+	
+	
+	document.getElementById("businessOutput").innerHTML = finalOutput;
 	
 	
 	
@@ -102,6 +107,23 @@ function selectBusinesses () {
 	
 	
 }
+
+
+
+function buildOutput (businessArray) {
+	
+	let finalBusinessOutput = "";
+	
+	businessArray.forEach((businessName, index) => {
+		finalBusinessOutput += businessName + "\n";
+	});
+	
+	return finalBusinessOutput;
+	
+	
+}
+
+
 
 function populateManualTables () {
 	
