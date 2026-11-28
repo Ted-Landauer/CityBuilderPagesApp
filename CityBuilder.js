@@ -217,10 +217,12 @@ function getCityIndex (selectedCity) {
 	//loop over the list of possible city types to find the one we need
 	for (let j = 0; j < 8; j++) {
 		
-		cityIndex = j;
-		console.log("everything else break");
+		if (globalData.DieRolls[j].city === selectedCity) {			
+			cityIndex = j;
+			console.log("everything else break");
 			
-		break;
+			break;
+		}
 		
 		/*
 		//if we're looking at a thorp, then the index should always be zero, no need to loop past that
