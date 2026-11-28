@@ -9,6 +9,12 @@ let cityMax = 0;
 let cityExtra = 0;
 let cityIndex = 0;
 
+//initialization of storage for JSON data
+let townSizes = {};
+let DieRolls = [];
+let Businesses = {};
+
+
 //JSON data loading code
 let globalData = {};
 
@@ -165,11 +171,14 @@ function populateManualTables () {
 }
 
 
-
 //build the list of businesses needed for the size of city we're building
 function populateBusinessList () {
 	
 	let businessList = [];
+	let BusinessesObject = {...globalData.Businesses};
+	
+	
+	console.log("businesses object from spread operator;", BusinessesObject);
 	
 	console.log("cityType 1:", cityType);
 	console.log("global data businesses 1:", globalData.Businesses[cityType]);
