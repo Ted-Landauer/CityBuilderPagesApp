@@ -74,7 +74,7 @@ function selectBusinesses () {
 	for (let i = 0; i < (cityRoll + cityExtra); i++) {
 		randomBusinessIndex = Math.floor(Math.random() * cityMax);
 		
-		businessesFinal.push(availableBusinesses[randomBusinessIndex] + "\n");
+		businessesFinal.push(availableBusinesses[randomBusinessIndex]);
 	}
 	
 	
@@ -99,7 +99,7 @@ function selectBusinesses () {
 	
 	
 	
-	document.getElementById("businessOutput").textContent = businessesFinal;
+	document.getElementById("businessOutput").textContent = finalOutput;
 	
 	
 	
