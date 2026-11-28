@@ -1,10 +1,7 @@
-console.log("Hello, world!");
 
-
-
-let cityList = "";
-let businessesFinal = [];
-let totalBusinessesNeeded = 0;
+//let cityList = "";
+//TEMP: MOVED INITIALIZATION OF businessesFinal TO LINE 55
+//let totalBusinessesNeeded = 0;
 
 let cityType = "thorp";
 let cityRoll = 0;
@@ -44,23 +41,19 @@ function runPrints () {
 
 
 
-//console.log("These are the Thorp businesses", globalData.Businesses.cityType);
-
-
-
 //select from the list of businesses
 function selectBusinesses () {
 	
 	//test print statements
 	console.log("City(2):", cityType);
 	
+	//variable and container initialization
 	let randomBusinessIndex = 0;
-	let randomBusiness = "";
-	
 	let finalOutput = "";
-	
 	let availableBusinesses = [];
+	let businessesFinal = [];
 	
+	//used to clear the lists between list generations
 	if (businessesFinal.length > 0) {
 		businessesFinal = [];
 	}
@@ -69,47 +62,32 @@ function selectBusinesses () {
 		availableBusinesses = [];
 	}
 	
+	//call to get the full business list
 	availableBusinesses = populateBusinessList();
 	
+	//run a loop a set number of times depending on the size of city we're working with
 	for (let i = 0; i < (cityRoll + cityExtra); i++) {
+		//random select an index value to pull from the full list
 		randomBusinessIndex = Math.floor(Math.random() * cityMax);
 		
+		//fill out the final businesses list
+		//NOTE: Can refactor here to just handle the new line code rather than duplicate an array
 		businessesFinal.push(availableBusinesses[randomBusinessIndex]);
 	}
 	
 	
 	console.log("final list of businesses:", businessesFinal);
 	
-	
+	//add in new lines and make a string output
 	finalOutput = buildOutput(businessesFinal);
 	
-	
-	
-	
-	
-	
-	
-	
-	/*
-	businessesFinal.forEach((business, index) => {
-		document.getElementById("businessOutput").innerHTML += business;
-		
-	});
-	*/
-	
-	
-	
+	//show the output on the page
 	document.getElementById("businessOutput").textContent = finalOutput;
-	
-	
-	
-	
-	
 	
 }
 
 
-
+//builder function to add new lines for proper display
 function buildOutput (businessArray) {
 	
 	let finalBusinessOutput = "";
@@ -120,58 +98,50 @@ function buildOutput (businessArray) {
 	
 	return finalBusinessOutput;
 	
-	
 }
 
 
 
+//populate the roll tables in the manual section of the page with data taken from the json directly
 function populateManualTables () {
 	
-	
-	
-	
+	//loop over all the business names
 	for (const [key, value] of Object.entries(globalData.Businesses)) {
 		
-		
-		
-		console.log("what json object are we looking at?", value);
-		console.log("associated index:", key);
-		
+		//metropolis doesn't have a table so we can skip it
 		if (key == "metropolis") {
 			break;
 		}
 		
+		//initialize values for some math
 		let maxRolls = 0;
 		let dieToRoll = 0;
 		let additionalRolls = 0;
 		
+		//build the id needed for each table
 		let tableID = key + "Table";
 		
+		//get a table and clear it's content to be safe
 		const table = document.getElementById(tableID);
 		table.innerHTML = "";
 		
-		console.log("before die rolls loop");
+		//loop over the die roll data for the city we're looking for
 		for (let l = 0; l < 8; l++) {
 			
-			console.log("inside die rolls loop, outside if statement");
 			if (globalData.DieRolls[l].city == key) {
 				
-				console.log("in die rolls if statement");
+				//grab our math values
 				maxRolls = globalData.DieRolls[l].max;
 				additionalRolls = globalData.DieRolls[l].additional;
 				
-				console.log("max rolls set:", maxRolls);
-				console.log("additional rolls set:", additionalRolls);
 				break;
 			}
 		}
 		
-		console.log("after die rolls loop");
-		
+		//calculate what die roll we need per table
 		dieToRoll = maxRolls - (2 * additionalRolls);
 		
-		console.log("die to roll:", dieToRoll);
-		
+		//build the header rows for each table and append
 		const headerRow = document.createElement("tr");
 		headerRow.innerHTML = `
 			<th>d${dieToRoll}</th>
@@ -180,6 +150,7 @@ function populateManualTables () {
 		
 		table.appendChild(headerRow);
 		
+		//build the data rows for each table and append
 		globalData.Businesses[key].forEach((business, index) => {
 			const row = document.createElement("tr");
 			row.innerHTML = `
@@ -191,9 +162,6 @@ function populateManualTables () {
 		
 	}
 	
-	
-	
-	
 }
 
 
@@ -201,8 +169,10 @@ function populateManualTables () {
 //build the list of businesses needed for the size of city we're building
 function populateBusinessList () {
 	
+	let businessList = [];
+	
 	//get the main business list
-	let businessList = globalData.Businesses[cityType];
+	businessList = globalData.Businesses[cityType];
 	
 	//test print statements
 	console.log("business list initial:", businessList);
@@ -274,6 +244,7 @@ function setCitySize (cityValue) {
 	
 }
 
+//NOTE: POSSIBLE REFACTOR HERE TO MAKE THREE INDIVIDUAL METHODS FOR EACH VALUE RATHER THAN ONE LARGE ONE
 //gathers info on the number of times to roll on a city
 function setNumberOfBusinesses (cityIndex) {
 	console.log("City(1):", cityIndex);
