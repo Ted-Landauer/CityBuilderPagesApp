@@ -171,14 +171,19 @@ function populateBusinessList () {
 	
 	let businessList = [];
 	
+	console.log("business list 1:", businessList);
+	
 	if (businessList.length > 0) {
 		console.log("clearing businessList:", businessList);
 		businessList = [];
-		console.log("cleared businessListL", businessList);
+		console.log("cleared businessList:", businessList);
 	}
 	
+	console.log("business list 2:", businessList);
 	//get the main business list
 	businessList = globalData.Businesses[cityType];
+	
+	console.log("business list 3:", businessList);
 	
 	//test print statements
 	console.log("business list initial:", businessList);
@@ -191,8 +196,12 @@ function populateBusinessList () {
 	
 	setNumberOfBusinesses(cityIndex);
 
+	console.log("business list 4:", businessList);
+	
 	//loop over all the cities smaller than the one we're working with
 	for (let k = 0; k < activeIndex; k++) {
+		
+		console.log(`business list 5 loop index ${k}:`, businessList);
 		
 		//store a city's name for an iteration
 		tempCityValue = globalData.DieRolls[k].city;
@@ -205,10 +214,12 @@ function populateBusinessList () {
 			businessList.push(business);
 		});
 		
+		console.log(`business list 6 loop index ${k}:`, businessList);
+		
 	}
 	
 	//test print statements
-	console.log("business list:", businessList);
+	console.log("business list 7:", businessList);
 	
 	return businessList;
 	
