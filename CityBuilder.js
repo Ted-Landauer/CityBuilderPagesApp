@@ -189,6 +189,7 @@ function populateBusinessList () {
 	
 	//NOTE THIS IS WHERE THE DUPLICATION IS HAPPENING, SOMETHING ABOUT SETTING BUSINESS LIST ON THE LINE ABOVE IS AN ISSUE
 	console.log("global data businesses 3:", globalData.Businesses[cityType]);
+	console.log("global data businesses 3.1:", globalData.Businesses[1]);
 	
 	console.log("business list 3:", businessList);
 	
