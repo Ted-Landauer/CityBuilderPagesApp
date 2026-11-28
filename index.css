@@ -53,6 +53,7 @@ body {
   border-radius: 10px;
   background: blue;
   resize: both;
+  white-space: pre-line;
   
 
 

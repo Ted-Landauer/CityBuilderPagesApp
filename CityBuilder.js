@@ -99,7 +99,7 @@ function selectBusinesses () {
 	
 	
 	
-	document.getElementById("businessOutput").innerHTML = finalOutput;
+	document.getElementById("businessOutput").textContent = finalOutput;
 	
 	
 	
