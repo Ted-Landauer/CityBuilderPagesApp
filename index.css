@@ -68,7 +68,25 @@ th, td {
   padding: 5px;
 }
 
+.firstTableGroup {
+  display: flex;
+  gap: 25px;
+}
 
+.secondTableGroup {
+  display: flex;
+  gap: 25px;
+}
+
+.thirdTableGroup {
+  display: flex;
+  gap: 25px;
+}
+
+.fourthTableGroup {
+  display: flex;
+  gap: 25px;
+}
 
 
 
