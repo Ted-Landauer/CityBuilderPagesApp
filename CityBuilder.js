@@ -198,7 +198,7 @@ function populateBusinessList () {
 	
 	console.log("business list 2:", businessList);
 	//get the main business list
-	businessList = BusinessesObject[cityType];
+	//businessList = BusinessesObject[cityType];
 	
 	BusinessesObject[cityType].forEach((mainCityBusiness) => {
 		businessList.push(mainCityBusiness);
