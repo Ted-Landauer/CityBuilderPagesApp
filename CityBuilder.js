@@ -148,7 +148,7 @@ function populateManualTables () {
 		
 		const elementID = "amountValue" + key;
 		const amountToRoll = document.getElementById(elementID);
-		amountToRoll.innerText = cityRoll;
+		amountToRoll.innerText = globalData.DieRolls[key].amount;
 		
 		//build the header rows for each table and append
 		const headerRow = document.createElement("tr");
