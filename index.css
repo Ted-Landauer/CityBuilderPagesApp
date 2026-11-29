@@ -51,21 +51,30 @@ body {
   overflow: scroll;
   border-style: solid;
   border-radius: 10px;
-  background: blue;
+  border-color: #ffffff;
+  background: #ffffff;
   resize: both;
-  white-space: pre-line;
+  color: #000000;
   
 
 
 }
 
+table {
+  border: 3px solid black;
+}
+
 table, th, td {
-  border: 1px solid black;
   justify: center;
+  background: #ffffff;
+  border-style: solid;
+  border-collapse: collapse;
+  color: #000000;
 }
 
 th, td {
   padding: 5px;
+  border: 1px solid black;
 }
 
 .firstTableGroup {
@@ -83,11 +92,6 @@ th, td {
   gap: 25px;
 }
 
-
-
-
-
-
 .radio-option {
   display: flex;
   align-items: center;    /* Vertically centers the circle with the text */
@@ -96,96 +100,6 @@ th, td {
 }
 
 
-
-.spellLists {
-	display: flex;
-	gap: 20px;
-	padding-top: 10px;
-}
-
-#inputFields, #randSelection {
-	flex: 1;
-}
-
-.spellDisplay {
-	display: flex;
-	gap: 40px;
-}
-
-#fullList, #generatedList {
-	flex: 1;
-	
-}
-
-.classList {
-	display: flex;
-	gap: 10px;
-}
-
-#classLabel, #selectList {
-	flex: 2;
-}
-
-.spellLimit {
-	display: flex;
-	gap: 10px;
-}
-
-#spellLabel, #spellLevelLimit {
-	flex: 1;
-}
-
-.totalSlots {
-	display: flex;
-	gap: 10px;
-}
-
-#slotsLabel, #slots {
-	flex: 1;
-}
-
-#selectList {
-	width: 200px;
-}
-
-.instructionsText {
-	
-	border-style: dotted;
-	
-	padding-left: 20px;
-	
-	padding-bottom: 10px;
-	margin-top: 0px;
-	
-}
-
-#mainTitle {
-	margin-bottom: -10px;
-	
-}
-
-#title {
-	
-	font-weight: bold;
-	font-size: 1.5em;
-	color: #bf8040;
-}
-
-#one {
-	
-}
-
-#two {
-	
-}
-
-#threeA, #fourA, #fourB {
-	text-indent: 20px;
-}
-
-p {
-	line-height: 3px;
-}
 
 fieldset {
 	width: 350px;
