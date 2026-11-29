@@ -146,6 +146,10 @@ function populateManualTables () {
 		//calculate what die roll we need per table
 		dieToRoll = maxRolls - (2 * additionalRolls);
 		
+		const elementID = "amountValue" + key;
+		const amountToRoll = document.getElementById(elementID);
+		amountToRoll.innerText = cityRoll;
+		
 		//build the header rows for each table and append
 		const headerRow = document.createElement("tr");
 		headerRow.innerHTML = `
