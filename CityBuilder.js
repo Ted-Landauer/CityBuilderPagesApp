@@ -146,6 +146,11 @@ function populateManualTables () {
 		//calculate what die roll we need per table
 		dieToRoll = maxRolls - (2 * additionalRolls);
 		
+		let elementID = "amountValue" + key;
+		let numberValue = globalData.DieRolls[key].amount;
+		console.log("supposed elementID value:", elementID);
+		console.log("supposed numberValue value:", numberValue);
+		
 		//COMMENTING OUT TO FIX LATER
 		//const elementID = "amountValue" + key;
 		//const amountToRoll = document.getElementById(elementID);
