@@ -113,11 +113,6 @@ function populateManualTables () {
 	//loop over all the business names
 	for (const [key, value] of Object.entries(globalData.Businesses)) {
 		
-		//metropolis doesn't have a table so we can skip it
-		if (key == "metropolis") {
-			break;
-		}
-		
 		//initialize values for some math
 		let maxRolls = 0;
 		let dieToRoll = 0;
@@ -148,14 +143,22 @@ function populateManualTables () {
 		//calculate what die roll we need per table
 		dieToRoll = maxRolls - (2 * additionalRolls);
 		
-		let elementID = "amountValue" + key;
-		console.log("supposed elementID value:", elementID);
-		console.log("supposed numberValue value:", amountOfRolls);
-		
 		//COMMENTING OUT TO FIX LATER
-		//const elementID = "amountValue" + key;
-		//const amountToRoll = document.getElementById(elementID);
-		//amountToRoll.innerText = globalData.DieRolls[key].amount;
+		const elementID = "amountValue" + key;
+		const amountToRoll = document.getElementById(elementID);
+		amountToRoll.innerText = amountOfRolls;
+		
+		//metropolis has special rules and needs to be handled differently
+		if (key == "metropolis") {
+			
+			let metropolisInstructions = "For generating a Metropolis, use a Large City as your city size and roll 16 times on the tables rather than 12."
+			
+			table.innerText = metropolisInstructions;
+			
+			
+			break;
+		}
+		
 		
 		//build the header rows for each table and append
 		const headerRow = document.createElement("tr");
