@@ -143,18 +143,18 @@ function populateManualTables () {
 		//calculate what die roll we need per table
 		dieToRoll = maxRolls - (2 * additionalRolls);
 		
-		//COMMENTING OUT TO FIX LATER
+		//build the element id for the amount of times to roll list item
 		const elementID = "amountValue" + key;
 		const amountToRoll = document.getElementById(elementID);
-		amountToRoll.innerText = amountOfRolls;
+		amountToRoll.innerText = "Roll " + amountOfRolls + " times";
 		
 		//metropolis has special rules and needs to be handled differently
 		if (key == "metropolis") {
 			
-			let metropolisInstructions = "For generating a Metropolis, use a Large City as your city size and roll 16 times on the tables rather than 12."
+			//instructions for metropolis as it doesn't have a table
+			let metropolisInstructions = "For generating a Metropolis, use a Large City as your city size and roll 16 times on the tables rather than 12.";
 			
 			table.innerText = metropolisInstructions;
-			
 			
 			break;
 		}
