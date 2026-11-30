@@ -122,6 +122,7 @@ function populateManualTables () {
 		let maxRolls = 0;
 		let dieToRoll = 0;
 		let additionalRolls = 0;
+		let amountOfRolls = 0;
 		
 		//build the id needed for each table
 		let tableID = key + "Table";
@@ -138,6 +139,7 @@ function populateManualTables () {
 				//grab our math values
 				maxRolls = globalData.DieRolls[l].max;
 				additionalRolls = globalData.DieRolls[l].additional;
+				amountOfRolls = globalData.DieRolls[l].amount;
 				
 				break;
 			}
@@ -147,9 +149,8 @@ function populateManualTables () {
 		dieToRoll = maxRolls - (2 * additionalRolls);
 		
 		let elementID = "amountValue" + key;
-		let numberValue = globalData.DieRolls[key].amount;
 		console.log("supposed elementID value:", elementID);
-		console.log("supposed numberValue value:", numberValue);
+		console.log("supposed numberValue value:", amountOfRolls);
 		
 		//COMMENTING OUT TO FIX LATER
 		//const elementID = "amountValue" + key;
